@@ -1,0 +1,30 @@
+# Aegis AI MVP settings. Values can be overridden with env vars (see app/core/config.py).
+app:
+  name: Aegis AI
+  version: 0.1.0
+  runtime_dir: runtime          # SQLite DBs, vector index, published outputs
+  documents_dir: documents
+
+model:
+  provider: ollama              # ollama | fake (fake = deterministic offline stub for tests)
+  base_url: http://127.0.0.1:11434   # not "localhost": on Windows it adds ~2.5 s per connection (IPv6 fallback)
+  llm:
+    model: qwen3:4b             # ONE model serves planner + all agents in the MVP (ADR-003)
+    temperature: 0.2
+    num_ctx: 4096
+    num_predict: 800            # cap output tokens per call (~3.5 tok/s on this CPU)
+    think: false                # thinking mode is very slow on CPU
+    timeout_s: 600              # CPU inference: prompt reading + up to num_predict tokens
+  embedding:
+    model: qwen3-embedding:0.6b
+    timeout_s: 120
+  max_retries: 1                # one repair retry for malformed JSON
+  max_concurrent_calls: 1       # single CPU model: queue calls instead of contending
+
+retrieval:
+  chunk_size: 900               # characters
+  chunk_overlap: 150
+  top_k: 4
+
+orchestrator:
+  max_tasks: 4

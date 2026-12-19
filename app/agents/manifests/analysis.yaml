@@ -1,0 +1,12 @@
+id: analysis
+version: 1.0.0
+name: Analysis Agent
+description: Analyzes structured sales data (revenue, units, regions, products, quarters) and identifies trends.
+capabilities: [data_analysis, trend_detection]
+task_types: [analysis, metrics, trends, performance, comparison]
+class_path: app.agents.analysis:AnalysisAgent
+allowed_tools: [sales_metrics]
+data_scope: internal
+temperature: 0.2
+timeout_s: 600
+max_retries: 1

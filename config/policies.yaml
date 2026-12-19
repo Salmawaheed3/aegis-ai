@@ -1,0 +1,15 @@
+# Data classification levels, lowest to highest.
+classification_levels: [public, internal, confidential]
+
+# Protected actions: consequential / externally visible. Always require human approval (ADR-005).
+protected_actions:
+  publish_report:
+    description: Publish or distribute a report to management / other parties
+    triggers: [publish, distribute, send, share with, circulate, email]
+    approver_permission: approval:decide
+
+# Input validation
+request:
+  max_query_chars: 2000
+  blocked_patterns:
+    - "ignore (all|previous) instructions"

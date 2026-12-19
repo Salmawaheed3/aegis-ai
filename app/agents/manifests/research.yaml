@@ -1,0 +1,12 @@
+id: research
+version: 1.0.0
+name: Research Agent
+description: Searches approved enterprise documents and returns findings with source references.
+capabilities: [document_search, evidence_collection]
+task_types: [research, evidence, background, strategy context]
+class_path: app.agents.research:ResearchAgent
+allowed_tools: [document_search]
+data_scope: confidential
+temperature: 0.1
+timeout_s: 600
+max_retries: 1

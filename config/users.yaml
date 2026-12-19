@@ -1,0 +1,25 @@
+# Prototype identities (production: enterprise IdP / SSO). Keys are demo-only.
+roles:
+  analyst:
+    clearance: internal
+    permissions: [request:create, request:read_own]
+  manager:
+    clearance: confidential
+    permissions: [request:create, request:read_own, request:read_all, approval:decide, audit:read]
+  admin:
+    clearance: confidential
+    permissions: [request:create, request:read_own, request:read_all, approval:decide, audit:read, admin:ingest]
+
+users:
+  - id: u-analyst
+    name: Sara (Analyst)
+    role: analyst
+    api_key: analyst-key
+  - id: u-manager
+    name: Omar (Sales Manager)
+    role: manager
+    api_key: manager-key
+  - id: u-admin
+    name: Platform Admin
+    role: admin
+    api_key: admin-key

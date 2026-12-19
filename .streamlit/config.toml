@@ -1,0 +1,7 @@
+[server]
+address = "127.0.0.1"     # local only: not exposed to the network
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false  # offline: no telemetry

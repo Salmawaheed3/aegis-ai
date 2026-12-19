@@ -1,0 +1,12 @@
+id: information
+version: 1.0.0
+name: Information Agent
+description: Answers short factual questions from approved documents, with uncertainty flags.
+capabilities: [question_answering]
+task_types: [factual question, lookup, definition, policy question]
+class_path: app.agents.information:InformationAgent
+allowed_tools: [document_search]
+data_scope: internal
+temperature: 0.1
+timeout_s: 600
+max_retries: 1

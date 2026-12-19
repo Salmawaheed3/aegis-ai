@@ -1,0 +1,18 @@
+# Approved document catalog. Only listed files are ingested; each declares a classification.
+documents:
+  - id: DOC-001
+    file: market_overview_2026.md
+    title: Market Overview 2026
+    classification: public
+  - id: DOC-002
+    file: sales_strategy_2026.md
+    title: Sales Strategy 2026
+    classification: internal
+  - id: DOC-003
+    file: q3_sales_review.md
+    title: Q3 2026 Sales Review Notes
+    classification: internal
+  - id: DOC-004
+    file: board_pricing_decisions.md
+    title: Board Pricing and Compensation Decisions
+    classification: confidential
